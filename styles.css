@@ -1,0 +1,203 @@
+/* -----------------------------------------
+   ESTILOS GENERALES
+------------------------------------------ */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    color: #fff;
+    background: url('fondo.jpg') center/cover fixed no-repeat;
+}
+
+
+/* -----------------------------------------
+   TEXTO SUPER VISIBLE (nuevo)
+------------------------------------------ */
+h1, h2, h3 {
+    color: #ffffff;
+    font-weight: 900;
+    text-shadow:
+        0 0 8px rgba(0,0,0,1),
+        0 0 16px rgba(0,0,0,1),
+        0 0 3px black;
+}
+
+p, span {
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 1.2em;
+    text-shadow:
+        0 0 6px rgba(0,0,0,1),
+        0 0 3px rgba(0,0,0,0.9);
+}
+
+/* Extra para frases */
+.frase-dorada {
+    color: #ffd27f;
+    font-weight: 700;
+    text-shadow: 
+        0 0 8px rgba(0,0,0,0.7),
+        0 0 15px rgba(255, 200, 100, 0.4);
+}
+
+
+/* -----------------------------------------
+   MENÚ STICKY
+------------------------------------------ */
+#header {
+    position: sticky;
+    top: 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(5px);
+    padding: 15px;
+    text-align: center;
+    z-index: 20;
+}
+
+#header h1 { margin: 0; }
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 0;
+}
+
+nav a {
+    color: #ffd27f;
+    text-decoration: none;
+    font-size: 1.1em;
+    font-weight: bold;
+    text-shadow: 0 0 4px rgba(0,0,0,0.9);
+}
+
+nav a:hover {
+    color: #fff;
+    text-shadow: 0 0 8px gold;
+}
+
+
+
+/* -----------------------------------------
+   MODO DORADO - CUADROS
+------------------------------------------ */
+.modo-dorado {
+    background: rgba(255, 215, 128, 0.12);
+    border-radius: 20px;
+    padding: 40px;
+    margin: 25px;
+    text-align: center;
+    border: 1px solid rgba(255, 215, 128, 0.3);
+    box-shadow: 0 0 12px rgba(255,215,128,0.3);
+}
+
+
+
+/* -----------------------------------------
+   EFECTO BRILLO
+------------------------------------------ */
+.brillo:hover {
+    filter: brightness(1.4) drop-shadow(0 0 15px gold);
+    transition: 0.4s;
+}
+
+
+
+/* -----------------------------------------
+   LINTERAS FLOTANDO
+------------------------------------------ */
+.linternas::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.3);
+    pointer-events: none;
+}
+
+.linternas::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url('fondo.jpg');
+    opacity: 0.3;
+    animation: flotar 10s infinite;
+    pointer-events: none;
+}
+
+@keyframes flotar {
+    0% { background-position: 0 0; }
+    50% { background-position: 0 -200px; }
+    100% { background-position: 0 0; }
+}
+
+
+
+/* -----------------------------------------
+   GALERÍA EN CUADRÍCULA + EFECTO FLIP
+------------------------------------------ */
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    padding: 30px;
+}
+
+.tarjeta {
+    width: 100%;
+    aspect-ratio: 1/1;
+    perspective: 900px;
+}
+
+.contenedor-flip {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+}
+
+.tarjeta:hover .contenedor-flip {
+    transform: rotateY(180deg);
+}
+
+.frontal, .trasera {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.frontal img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.trasera {
+    background: rgba(0,0,0,0.75);
+    transform: rotateY(180deg);
+    color: #ffd27f;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.1em;
+    border: 1px solid rgba(255,215,128,0.4);
+    box-shadow: 0 0 15px rgba(255,215,128,0.3);
+}
+
+
+
+/* -----------------------------------------
+   AUDIO PLAYER ESTILO DORADO
+------------------------------------------ */
+audio {
+    width: 80%;
+    margin-top: 10px;
+    filter: drop-shadow(0 0 8px gold);
+}
